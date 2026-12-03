@@ -1,0 +1,6 @@
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.3
+httpx==0.28.1
+kubernetes==34.1.0
+urllib3==2.3.0

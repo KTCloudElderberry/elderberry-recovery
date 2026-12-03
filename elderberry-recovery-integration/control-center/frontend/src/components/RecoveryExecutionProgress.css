@@ -1,0 +1,183 @@
+.execution-progress {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid rgba(128, 128, 128, .3);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.execution-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.execution-progress h3 {
+  margin: 0 0 6px;
+}
+
+.execution-progress small {
+  display: block;
+  opacity: .75;
+  overflow-wrap: anywhere;
+}
+
+.execution-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.execution-summary > div {
+  padding: 12px;
+  border: 1px solid rgba(128, 128, 128, .2);
+  border-radius: 8px;
+}
+
+.execution-summary strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.execution-warning {
+  padding: 12px;
+  margin: 12px 0;
+  border-left: 3px solid #d97706;
+  background: rgba(217, 119, 6, .08);
+  overflow-wrap: anywhere;
+}
+
+.execution-stages {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.execution-stages li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, .2);
+}
+
+.execution-step {
+  display: inline-flex;
+  flex: 0 0 30px;
+  height: 30px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, .5);
+  font-size: 13px;
+}
+
+.execution-verified {
+  background: #15803d;
+  border-color: #15803d;
+  color: white;
+}
+
+.execution-held {
+  background: #b45309;
+  border-color: #b45309;
+  color: white;
+}
+
+.execution-stage-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.execution-stage-status {
+  font-size: 12px;
+  text-align: right;
+  max-width: 40%;
+}
+
+.execution-history {
+  margin: 14px 0;
+}
+
+.execution-history summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.execution-history-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, .2);
+  overflow-wrap: anywhere;
+}
+
+.execution-history-entry > span {
+  display: block;
+  margin: 4px 0;
+}
+
+/* Read-only execution diagnostic */
+.execution-diagnostic {
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.execution-diagnostic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.execution-diagnostic-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(128, 128, 128, .3);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.execution-diagnostic-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 160px), 1fr)
+  );
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.execution-diagnostic-grid > div {
+  padding: 10px;
+  border: 1px solid rgba(128, 128, 128, .2);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.execution-diagnostic-grid dt {
+  font-size: 12px;
+  opacity: .75;
+}
+
+.execution-diagnostic-grid dd {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.execution-diagnostic-message {
+  padding: 12px;
+  margin: 12px 0;
+  border-left: 3px solid #d97706;
+  background: rgba(217, 119, 6, .08);
+}
+
+.execution-diagnostic-message p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.execution-diagnostic-panel > small {
+  margin-top: 6px;
+}

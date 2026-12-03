@@ -1,0 +1,18 @@
+elderberry-recovery-engine/
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── db/
+│   ├── models/
+│   └── services/
+├── control-center/
+│   └── frontend/
+│       ├── public/
+│       └── src/
+│           ├── api/
+│           ├── assets/
+│           ├── components/
+│           ├── types/
+│           └── utils/
+├── tests/
+└── tools/

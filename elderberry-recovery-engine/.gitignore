@@ -1,0 +1,81 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.kubeconfig
+kubeconfig
+kubeconfig.yaml
+*.key
+*.pem
+
+# Local databases
+*.db
+*.db-*
+
+# Backups
+backups/
+
+# Frontend
+node_modules/
+dist/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Release exclusions
+# Local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.pgpass
+.aws/
+.kube/
+kubeconfig*
+credentials.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.log
+logs/
+*.pid
+*.sock
+
+# Local backups
+*.bak
+*.backup
+*.tar.gz
+*.zip
