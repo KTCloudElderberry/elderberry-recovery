@@ -13,6 +13,7 @@
 | OS | Rocky Linux 8.10 |
 | Language | Python 3.11 |
 | Backend | FastAPI |
+| Frontend | React, TypeScript, Vite |
 | ASGI Server | Uvicorn |
 | Database | SQLite |
 | Infrastructure | K3s, CloudNativePG, PostgreSQL |
@@ -55,7 +56,10 @@
     elderberry-recovery-engine/
     ├── app/                     # 백엔드 애플리케이션
     ├── tests/                   # 테스트 코드
-    ├── scripts/                 # 작업용 스크립트
+    ├── control-center/frontend/ # 관제 대시보드
+    ├── tools/                   # 복구 워커 및 운영 도구
+    ├── TREE.txt                 # 전체 디렉터리 구조
+    ├── requirements-release-lock.txt # 반출 기준 의존성
     ├── requirements.txt         # 실행 환경 의존성
     ├── requirements-dev.txt     # 개발 및 테스트 의존성
     ├── requirements-lock.txt    # 기존 개발 환경 패키지 목록
@@ -79,7 +83,7 @@ Python 3.11을 사용하며, 진단 엔진과는 별도의 가상환경으로 �
 
 의존성 설치
 
-    python -m pip install -r requirements-lock.txt
+    python -m pip install -r requirements-release-lock.txt
 
 ## 6. 서버 실행
 
@@ -149,9 +153,9 @@ collected_at은 API 응답 생성 시각이며,
 
     python -m pytest tests/ -q
 
-기존 개발 VM에서는 총 413개의 테스트를 통과했다.
-
-신규 Control VM에서는 의존성 설치 후 동일한 테스트를 수행한다.
+최종 격리 검증 환경에서 총 477개의 Backend 테스트를 통과했다.
+Frontend Build 및 Lint 검증도 통과했으며,
+Lint 오류는 0건, 기존 경고는 3건이다.
 테스트용 데이터베이스는 운영용 데이터베이스와 분리한다.
 
 기존 테스트 결과는 모의 환경을 기준으로 하며,
@@ -169,10 +173,52 @@ collected_at은 API 응답 생성 시각이며,
 
 ## 11. 개발 현황
 
-- 자동 복구 엔진 백엔드 구현 완료
-- 장애 시나리오 2종에 대한 모의 환경 테스트 완료
-- 기존 개발 VM 기준 전체 테스트 413개 통과
-- 신규 Control VM으로 소스 코드 이전 완료
-- 신규 실행 환경 구성 진행 중
-- 실제 인프라 및 진단 엔진 연동 예정
-- 실제 장애 및 복구 시나리오 검증 예정
+- 자동 복구 엔진 백엔드 구현
+- 장애 시나리오 2종에 대한 모의 환경 검증
+- Backend 회귀 테스트 477 / 477 통과
+- React 기반 관제 대시보드 구현
+- Frontend Build 및 Lint 검증 완료
+- 소스 정리 및 리팩토링 완료
+- 반출 대상 소스 무결성 검증 완료
+
+## 12. Frontend 실행 환경
+
+관제 대시보드는 control-center/frontend 디렉터리에 위치한다.
+
+개발 환경 구성 및 실행 예시:
+
+    cd control-center/frontend
+    npm ci
+    npm run dev
+
+프로덕션 빌드:
+
+    npm run build
+
+정적 코드 검사:
+
+    npm run lint
+
+실제 API 연동 및 접근 제어 설정은 별도로 구성한다.
+
+## 13. 보안 및 배포 유의사항
+
+본 소스는 민감한 운영 설정을 제거하거나
+예시 값으로 대체한 소스 공유용 버전이다.
+
+- 실제 인증 정보 및 운영 DB 별도 관리
+- 실제 인프라 식별자 및 접근 권한 별도 구성
+- 환경변수 이름은 .env.example 참고
+- 실제 복구 실행 전 안전 조건 검증
+- 실제 운영 복구 및 브라우저 검증 추가 필요
+- 의존성 보안 취약점 검사 추가 필요
+- 일부 테스트 식별자 출처 확인 필요
+- 후속 진단 이벤트 처리 계약 담당자 검토 필요
+
+환경변수 설정만으로 모든 인프라 연동이
+복원되는 것은 아니다.
+
+즉시 운영 배포가 가능한 패키지로 검증되지 않았다.
+
+전체 디렉터리 구조는 TREE.txt,
+세부 반출 사항은 RELEASE-NOTES.md를 참고한다.
